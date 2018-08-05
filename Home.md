@@ -1,10 +1,12 @@
 # Barrels API
 
-## Installation
+## Getting started
 
 ### Requirements
 
 pip
+
+### Installation
 
 This project uses docker to run.
 
@@ -148,6 +150,22 @@ Response format:
 }
 ```
 
+#### `wines/{id}` - GET
+
+{id}: id of the wine
+Returns the wine specified by id.
+Returns 200 if everything went well, 401 if no valid token is provided.
+
+Response format: see "Wine format"
+
+#### `wines` - POST
+
+Create a new wine from provided data, returns the newly created wine.
+Returns 204 if everything went well, 401 if no valid token is provided, 400 if a validation error occurred.
+
+Expected body format: see "Wine format"
+Response format: see "Wine format"
+
 #### `bottles/count` - GET
 
 Returns the total number of bottles.
@@ -161,20 +179,13 @@ Response format:
 }
 ```
 
-#### `wines/{id}` - GET
+#### `bottles` - POST
 
-{id}: id of the wine
-Returns the wine specified by id.
-Returns 200 if everything went well, 401 if no valid token is provided.
-
-Response format: see "Wine format"
-
-#### `wines` - POST
-
-Create a new wine specified with provided data, returns the newly created wine.
+Create a new bottle from provided data, returns the bottle's wine.
 Returns 204 if everything went well, 401 if no valid token is provided, 400 if a validation error occurred.
 
-Expected body format: see "Wine format"
+Expected body format: see "Bottle format"
+Query parameters: nb: number of bottles to create
 Response format: see "Wine format"
 
 ## Cellar import
