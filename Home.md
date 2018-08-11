@@ -133,7 +133,7 @@ Bottles are exposed by the API withe the following format:
     "acquisitionPrice": 1400, // integer or null, price in cents
     "estimationPrice": 1200, // integer or null, price in cents
     "volume": "75 cl", // string or null
-    "storageLocation": null, // string or null
+    "storageLocation": null, // storage location (see "Storage location format") or null
 }
 ```
 
@@ -161,7 +161,7 @@ Response format: see "Wine format"
 #### `wines` - POST
 
 Create a new wine from provided data, returns the newly created wine.
-Returns 204 if everything went well, 401 if no valid token is provided, 400 if a validation error occurred.
+Returns 201 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred.
 
 Expected body format: see "Wine format"
 Response format: see "Wine format"
@@ -169,7 +169,7 @@ Response format: see "Wine format"
 #### `bottles/count` - GET
 
 Returns the total number of bottles.
-Returns 200 if everything went well, 401 if no valid token is provided.
+Returns 200 if everything went well, 401 if no valid token was provided.
 
 Response format:
 
@@ -182,11 +182,71 @@ Response format:
 #### `bottles` - POST
 
 Create a new bottle from provided data, returns the bottle's wine.
-Returns 204 if everything went well, 401 if no valid token is provided, 400 if a validation error occurred.
+Returns 201 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred.
 
 Expected body format: see "Bottle format"
 Query parameters: nb: number of bottles to create
 Response format: see "Wine format"
+
+### Cellar
+
+#### Storage location format
+
+Storage locations are exposed by the API in the following format:
+
+```
+{
+    "id": "807777be-946c-11e8-9b31-0242ac120005", // string, location uuid
+    "name": "first shelf", // string, required, unique
+    "description": null, // string or null
+    "capacity": 12, // integer or null
+    "bottles": [bottle1, bottle2…] // See "Bottle format" for format of bottle1 and bottle2
+}
+```
+
+#### `storage_locations` - GET
+
+Returns a list of storage locations.
+Returns 200 if everything went well, 401 if no valid token was provided.
+
+Response format:
+
+```
+{
+    "results": [location1, location2…] // see "Storage location Format" for location1 and location2 format
+}
+```
+
+#### `storage_locations/{id}` - GET
+
+{id}: id of the location
+Returns the storage location specified by id.
+Returns 200 if everything went well, 401 if no valid token was provided.
+
+Response format: see "Storage location format"
+
+#### `storage_locations` - POST
+
+Create a new storage location from provided data, returns the newly created location.
+Returns 201 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred.
+
+Expected body format: see "Storage location format"
+Response format: see "Storage location format"
+
+#### `storage_locations/{id}` - PUT
+
+Update the storage location specified by id with provided data, returns the updated location.
+Returns 200 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred, 404 if the location was not found.
+
+Expected body format: see "Storage location format"
+Response format: see "Storage location format"
+
+#### `storage_locations/{id}` - DELETE
+
+Delete the storage location specified by id.
+Returns 204 if everything went well, 401 if no valid token was provided, 404 if the location was not found.
+
+Expected body format: see "Storage location format"
 
 ## Cellar import
 
