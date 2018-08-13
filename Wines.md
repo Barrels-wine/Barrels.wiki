@@ -108,3 +108,11 @@ Returns 201 if everything went well, 401 if no valid token was provided, 400 if 
 
 Expected body format: see [Bottle Format](#bottle-format)
 Response format: see [Wine Format](#wine-format)
+
+## `bottles/{id}` - PUT
+
+Update the bottle specified by {id} with provided data, returns the updated bottle's wine.
+Returns 200 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred, 404 if the bottle was not found.
+
+Expected body format: see [Bottle Format](#bottle-format)
+Response format: see [Wine Format](#wine-format)
