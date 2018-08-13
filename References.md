@@ -1,6 +1,6 @@
-## References API
+# References API
 
-### `references` - GET
+## `references` - GET
 
 Returns a list of references used through the entire project (both client and API).
 Returns 200 if everything went well, 401 if no valid token is provided.

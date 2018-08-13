@@ -1,6 +1,6 @@
-## Security API
+# Security API
 
-### `login` - POST
+## `login` - POST
 
 Allow user to send their credentials and get an authentication token in return.
 Returns 200 if everything went well, 401 otherwise.

@@ -1,6 +1,6 @@
-## Wines
+# Wines
 
-#### Wine format
+## Wine format
 
 Wines are exposed by the API using the following format:
 
@@ -33,7 +33,7 @@ Wines are exposed by the API using the following format:
 }
 ```
 
-#### Bottle format
+## Bottle format
 
 Bottles are exposed by the API using the following format:
 
@@ -51,7 +51,7 @@ Bottles are exposed by the API using the following format:
 
 For storage location format, see [Storage Location Format](Cellar#storage-location-format)
 
-#### `wines` - GET
+## `wines` - GET
 
 Returns a list of wines.
 Returns 200 if everything went well, 401 if no valid token was provided.
@@ -64,7 +64,7 @@ Response format (see [Wine Format](#wine-format) for wine1 and wine2 format):
 }
 ```
 
-#### `wines/{id}` - GET
+## `wines/{id}` - GET
 
 {id}: id of the wine
 Returns the wine specified by id.
@@ -72,7 +72,7 @@ Returns 200 if everything went well, 401 if no valid token was provided.
 
 Response format: see [Wine Format](#wine-format)
 
-#### `wines` - POST
+## `wines` - POST
 
 Create a new wine from provided data, returns the newly created wine.
 Returns 201 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred.
@@ -80,7 +80,7 @@ Returns 201 if everything went well, 401 if no valid token was provided, 400 if 
 Expected body format: see [Wine Format](#wine-format)
 Response format: see [Wine Format](#wine-format)
 
-### `wines/{id}` - PUT
+## `wines/{id}` - PUT
 
 Update the wine specified by {id} with provided data, returns the updated wine.
 Returns 200 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred, 404 if the wine was not found.
@@ -88,7 +88,7 @@ Returns 200 if everything went well, 401 if no valid token was provided, 400 if 
 Expected body format: see [Wine Format](#wine-format)
 Response format: see [Wine Format](#wine-format)
 
-#### `bottles/count` - GET
+## `bottles/count` - GET
 
 Returns the total number of bottles.
 Returns 200 if everything went well, 401 if no valid token was provided.
@@ -101,7 +101,7 @@ Response format:
 }
 ```
 
-#### `bottles` - POST
+## `bottles` - POST
 
 Create a new bottle from provided data, returns the bottle's wine.
 Returns 201 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred.

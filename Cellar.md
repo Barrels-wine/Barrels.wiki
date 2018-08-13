@@ -1,6 +1,6 @@
-## Cellar API
+# Cellar API
 
-### Storage location format
+## Storage location format
 
 Storage locations are exposed by the API using the following format:
 
@@ -14,7 +14,7 @@ Storage locations are exposed by the API using the following format:
 }
 ```
 
-### `storage_locations` - GET
+## `storage_locations` - GET
 
 Returns a list of storage locations.
 Returns 200 if everything went well, 401 if no valid token was provided.
@@ -27,7 +27,7 @@ Response format (see [Storage location Format](#storage-location-format) for loc
 }
 ```
 
-### `storage_locations/{id}` - GET
+## `storage_locations/{id}` - GET
 
 {id}: id of the location
 Returns the storage location specified by id.
@@ -35,7 +35,7 @@ Returns 200 if everything went well, 401 if no valid token was provided.
 
 Response format: see [Storage location Format](#storage-location-format)
 
-### `storage_locations` - POST
+## `storage_locations` - POST
 
 Create a new storage location from provided data, returns the newly created location.
 Returns 201 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred.
@@ -43,7 +43,7 @@ Returns 201 if everything went well, 401 if no valid token was provided, 400 if 
 Expected body format: see [Storage location Format](#storage-location-format)
 Response format: see [Storage location Format](#storage-location-format)
 
-### `storage_locations/{id}` - PUT
+## `storage_locations/{id}` - PUT
 
 Update the storage location specified by {id} with provided data, returns the updated location.
 Returns 200 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred, 404 if the location was not found.
@@ -51,7 +51,7 @@ Returns 200 if everything went well, 401 if no valid token was provided, 400 if 
 Expected body format: see [Storage location Format](#storage-location-format)
 Response format: see [Storage location Format](#storage-location-format)
 
-#### `storage_locations/{id}` - DELETE
+## `storage_locations/{id}` - DELETE
 
 Delete the storage location specified by id.
 Returns 204 if everything went well, 401 if no valid token was provided, 404 if the location was not found.

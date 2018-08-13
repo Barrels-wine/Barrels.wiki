@@ -1,7 +1,10 @@
-# Menu
-* [Home](Home)
-* API reference
+### Menu
+* [Getting Started](Home)
+* [API reference](Api-Reference)
   * [Security](Security)
   * [References](References)
   * [Wines](Wines)
   * [Cellar](Cellar)
+* [Cellar Import](Import)
+* [Database migrations](Migrations)
+* [Useful commands](Commands)
