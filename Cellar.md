@@ -19,11 +19,11 @@ Storage locations are exposed by the API using the following format:
 Returns a list of storage locations.
 Returns 200 if everything went well, 401 if no valid token was provided.
 
-Response format:
+Response format (see [Storage location Format](#storage-location-format) for location1 and location2 format):
 
 ```
 {
-    "results": [location1, location2…] // see "Storage location Format" for location1 and location2 format
+    "results": [location1, location2…]
 }
 ```
 
@@ -33,27 +33,27 @@ Response format:
 Returns the storage location specified by id.
 Returns 200 if everything went well, 401 if no valid token was provided.
 
-Response format: see "Storage location format"
+Response format: see [Storage location Format](#storage-location-format)
 
 ### `storage_locations` - POST
 
 Create a new storage location from provided data, returns the newly created location.
 Returns 201 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred.
 
-Expected body format: see "Storage location format"
-Response format: see "Storage location format"
+Expected body format: see [Storage location Format](#storage-location-format)
+Response format: see [Storage location Format](#storage-location-format)
 
 ### `storage_locations/{id}` - PUT
 
 Update the storage location specified by {id} with provided data, returns the updated location.
 Returns 200 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred, 404 if the location was not found.
 
-Expected body format: see "Storage location format"
-Response format: see "Storage location format"
+Expected body format: see [Storage location Format](#storage-location-format)
+Response format: see [Storage location Format](#storage-location-format)
 
 #### `storage_locations/{id}` - DELETE
 
 Delete the storage location specified by id.
 Returns 204 if everything went well, 401 if no valid token was provided, 404 if the location was not found.
 
-Expected body format: see "Storage location format"
+Expected body format: see [Storage location Format](#storage-location-format)

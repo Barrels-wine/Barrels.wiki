@@ -26,10 +26,10 @@ Below is the list of resources exposed by the api. All resources use JSON for bo
 
 All the API routes apart from `login` are secured and will return 401 error codes unless provided with a valid token. The token must be put in the Authorization header, like this `Authorization: Bearer <token>` where <token> is the JWT token provided by the API.
 
-  - [Security](https://github.com/Barrels-wine/Barrels/wiki/Security)
-  - [References](https://github.com/Barrels-wine/Barrels/wiki/References)
-  - [Wines](https://github.com/Barrels-wine/Barrels/wiki/Wines)
-  - [Cellar](https://github.com/Barrels-wine/Barrels/wiki/Cellar)
+  - [Security](Security)
+  - [References](References)
+  - [Wines](Wines)
+  - [Cellar](Cellar)
 
 ## Cellar import
 

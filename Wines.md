@@ -45,20 +45,22 @@ Bottles are exposed by the API using the following format:
     "acquisitionPrice": 1400, // integer or null, price in cents
     "estimationPrice": 1200, // integer or null, price in cents
     "volume": "75 cl", // string or null
-    "storageLocation": null, // storage location (see "Storage location format") or null
+    "storageLocation": null, // storage location format or null
 }
 ```
+
+For storage location format, see [Storage Location Format](Cellar#storage-location-format)
 
 #### `wines` - GET
 
 Returns a list of wines.
 Returns 200 if everything went well, 401 if no valid token was provided.
 
-Response format:
+Response format (see [Wine Format](#wine-format) for wine1 and wine2 format):
 
 ```
 {
-    "results": [wine1, wine2…] // see "Wine Format" for wine1 and wine2 format
+    "results": [wine1, wine2…]
 }
 ```
 
@@ -68,15 +70,23 @@ Response format:
 Returns the wine specified by id.
 Returns 200 if everything went well, 401 if no valid token was provided.
 
-Response format: see "Wine format"
+Response format: see [Wine Format](#wine-format)
 
 #### `wines` - POST
 
 Create a new wine from provided data, returns the newly created wine.
 Returns 201 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred.
 
-Expected body format: see "Wine format"
-Response format: see "Wine format"
+Expected body format: see [Wine Format](#wine-format)
+Response format: see [Wine Format](#wine-format)
+
+### `wines/{id}` - PUT
+
+Update the wine specified by {id} with provided data, returns the updated wine.
+Returns 200 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred, 404 if the wine was not found.
+
+Expected body format: see [Wine Format](#wine-format)
+Response format: see [Wine Format](#wine-format)
 
 #### `bottles/count` - GET
 
@@ -96,5 +106,5 @@ Response format:
 Create a new bottle from provided data, returns the bottle's wine.
 Returns 201 if everything went well, 401 if no valid token was provided, 400 if a validation error occurred.
 
-Expected body format: see "Bottle format"
-Response format: see "Wine format"
+Expected body format: see [Bottle Format](#bottle-format)
+Response format: see [Wine Format](#wine-format)
