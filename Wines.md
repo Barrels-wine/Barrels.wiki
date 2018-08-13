@@ -116,3 +116,10 @@ Returns 200 if everything went well, 401 if no valid token was provided, 400 if 
 
 Expected body format: see [Bottle Format](#bottle-format)
 Response format: see [Wine Format](#wine-format)
+
+## `bottles/{id}` - DELETE
+
+Delete the bottle specified by {id}, returns the updated bottle's wine.
+Returns 204 if everything went well, 401 if no valid token was provided, 404 if the bottle was not found.
+
+Response format: see [Wine Format](#wine-format)
